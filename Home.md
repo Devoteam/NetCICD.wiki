@@ -1,75 +1,13 @@
 Welcome to the NetCICD wiki!
+NetCICD is a framework to do CI/CD for infrastructure and networking in particular. It is based upon the ideas used in software development and adapted for use in infrastructure.
 
+The concept behind NetCICD is that of a soda factory. If you look at such a setup, you can identify 3 layers: 
+![networkfactory](https://raw.githubusercontent.com/wiki/Devoteam/NetCICD/networkfactory.png)
 
-##Topology##
-NetCICD deploys the minimal topology required to test functionality. From that standpoint NetCICD uses multiple stages and each stage has a different setup:
+In the top layer, you see the actual [production line](https://github.com/Devoteam/NetCICD/wiki/productionline). The goal here is to deliver products at a predictable rate, at a predicatable quality and at a set pace. In a soda factory this equals to 100,000 bottles of soda per hour, every hour. And whichever bottly you sample, the contents should be identical and as defined.
 
-![diagram](NetCICD.png)
+In order to do this, you need a recipe. In that recipe, you not only find how much water, sugar, CO2 and syrup must be added, but also what the bottle size and shape is, and how fast they can be filled. This is all determined in a [development environment](https://github.com/Devoteam/NetCICD/wiki/development) and tested on a mini-production line before deployment in the factory.
 
-Each topology is a [private simulation network](http://virl-dev-innovate.cisco.com/mgt.access.php), so that testing can be done without outside interference. Private simulations create isolated 10.255/16 networks to which all hosts connect their management interface, without an outside link. The NetCICD container in the simulation provides the jumphost to the outside world.
+But there is something else as well. What you cannot see in the picture of the production line is the team designing, building and maintaining the machines: the [tool shop](https://github.com/Devoteam/NetCICD-developer-toolbox). But it is there and without it, a factory will only run for a very short time. For NetCICD, the tool shop is developed separately, look at [NetCICD Developer Toolbox](https://github.com/Devoteam/NetCICD-developer-toolbox).
 
-NetCICD assumes the setup used in the blogs, with git, Jenkins and VIRL or CML. 
-
-## Mechanics ##
-NetCICD uses Ansible playbooks with roles to deploy configurations to networking equipment. 
-
-Task files in the roles are split into small files imported int the `main.yml` file. This allows for easy maintenance.
-
-As soon as a change is made by Ansible on a device, an Ansible handler is triggered for that host, which entails that additional tasks are run for that host. These tasks are located in the **handlers** folder under the **role** directory. [Normal conditions for the execution of handlers in Ansible](http://docs.ansible.com/ansible/latest/playbooks_error_handling.html#handlers-and-failure) apply.
-
-When a handler is triggered, three things can happen:
-
-- A Behave test scenario is started for that host. These scenarios can be found under the **files/features** folder in the **role** directory. A **files/steps** folder contains the actual tests expressed in Python. The tests use Ansible ad-hoc commands to retrieve state from the device.
-- A native Ansible test or assertion
-- A PyATS test is run
-
-The NetCICD container has a recent version of PyATS included.
-
-The reachability information required for the ansible ad-hoc commands to run the tests is retrieved from the Ansible hosts file. The tests need to run without user interaction. This requires the server to login based on password-less certificates. If that is not possible, the tests wil fail (the Behave test framework will respond with "Assertion failed").
-
-The templates are located in the **templates** directory and are expressed in Jinja2 format.
-
-Tasks for a role are imported in `main.yml` in the **tasks** directory and import the tasks per subject from the tasks directory.
-
-Role specific variables are located in the **vars** directory under the role. 
-
-### Roles ###
-NetCICD uses the following roles:
-
-- box
-- topology
-- reachability (IGP)
-- forwarding (P)
-- platform (PE)
-- user-domain
-
-#### box ####
-Box contains:
-
-- hostname
-- banners
-- timezone
-- clock (timezone, ntp)
-- hardening (disabling unused services)
-- Loopback0 (incl tftp source)
-- ssh
-- snmp
-- logging
-- AAA
-
-The vars directory under the role contains skeleton vars files per stage. This allows to have a different number of log/snmp/aaa servers for each test stage.
-#### topology ####
-Currently supports configuring Ethernet based interfaces, bundles and subinterfaces. Testing is done with ping.
-
-The vars directory under the role contains skeleton vars files per stage. This allows to have a different topology for each test stage.
-#### reachability ####
-Work in progress.
-
-#### forwarding ####
-Work in progress.
-
-#### platform ####
-Work in progress.
-
-#### user-domain ####
-Work in progress.
+In this wiki, we explain how such a factory can work for infrastructure and it is built for networking. Extensions for other uses can be added using the same train of thought.
