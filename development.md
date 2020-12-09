@@ -24,7 +24,15 @@ Having a physical test bed is expensive and scheduling tests can be a real chore
 
 For simulations in the virtual environment, multiple can be started in parallel. The only limit is the size of the license you get on the simulation platform, provided no IP confilcts arise.
 
-In VIRL, this could be achieved using so-called private simulations using a ![private simulation network](https://raw.githubusercontent.com/wiki/Devoteam/NetCICD/virl-flat-private.png). In CML-PE, you need to build such an environment yourself. In VMware Workstation, you add a ![second interface using a host-only network (vmnet1 in my case)](https://raw.githubusercontent.com/wiki/Devoteam/NetCICD/vmwaresettings.png), just as was present in VIRL. There it was called FLAT and in NetCICD with CML-PE, that network is repurposed. The IP range remains 172.16.1.0/24.
+In VIRL, this could be achieved using so-called private simulations using a private simulation network.
+
+![private simulation network](https://raw.githubusercontent.com/wiki/Devoteam/NetCICD/virl-flat-private.png)
+
+In CML-PE, you need to build such an environment yourself. In VMware Workstation, you add a second interface using a host-only network (vmnet1 in my case), just as was present in VIRL.
+
+![second interface](https://raw.githubusercontent.com/wiki/Devoteam/NetCICD/vmwaresettings.png)
+
+There it was called FLAT and in NetCICD with CML-PE, that network is repurposed. The IP range remains 172.16.1.0/24.
 
 ## Mechanics ##
 NetCICD uses a [Jenkinsfile](https://github.com/Devoteam/NetCICD/wiki/jenkinsfile) and [Ansible playbooks](https://github.com/Devoteam/NetCICD/wiki/playbooks) with roles to deploy configurations to networking equipment. The definition and setup of the Jenkinsfile, those Ansible playbooks and the integration of the PyATS/ROBOT [testing](https://github.com/Devoteam/NetCICD/wiki/testing) framework in the Ansible playbooks validates pages in itself. 
