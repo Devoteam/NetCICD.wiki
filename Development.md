@@ -1,4 +1,3 @@
-# Development #
 Development in NetCICD follows a pretty strict way of working:
 
 1. A developer creates some kind of change and tests it locally. For networks, this can be done using Cisco CML. 
