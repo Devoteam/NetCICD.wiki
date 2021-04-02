@@ -26,6 +26,6 @@ The juymphost has rsyslog installed, so that all systems in the lab can log to t
 The [Cisco ANX](https://github.com/cisco-ie/anx) used to be part of the VIRL version of NetCICD. It seems however that this toolkit is no longer maintained and as such it no longer builds due to a java version error. It is therefore excluded from this setup.
 
 ## RADIUS ##
-RADIUS is no longer part of the lab. It can be reached on 172.16.11.8 (Keycloak server) in the [NetCICD-developer-toolbox](https://github.com/Devoteam/NetCICD-developer-toolbox).
+RADIUS is no longer part of the lab. The RADIUS server is built into the Keycloak server in the [NetCICD-developer-toolbox](https://github.com/Devoteam/NetCICD-developer-toolbox).
 
 
