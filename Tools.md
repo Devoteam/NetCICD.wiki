@@ -13,7 +13,7 @@ On the jumphost, the required tooling is (or can be) installed to deploy and tes
 
 In order to manage the lab, you can login to the jumphost and do your thing. When started from the [NetCICD-developer-toolbox](https://github.com/Devoteam/NetCICD-developer-toolbox), the jumphost connects back to Jenkins. 
 
-# Ansible #
+## Ansible ##
 The jumphost has the default Alpine Ansible installed.
 
 ## Jenkins ##
