@@ -1,0 +1,31 @@
+The NetCICD Agent is the jumphost in the environment. The idea of a jumphost is to isolate multiple labs from each other: the jumphost is the only link to the outside world in a lab. As a result all tools used in the lab that need external connectivity run on the jumphost.
+
+On the jumphost, the required tooling is (or can be) installed to deploy and test the configuration. The following tooling is installed by default:
+
+* git
+* Ansible
+* Maven
+* Java
+* OpenSSH
+* OpenSSL
+* python3
+* rsyslog
+
+In order to manage the lab, you can login to the jumphost and do your thing. When started from the [NetCICD-developer-toolbox](https://github.com/Devoteam/NetCICD-developer-toolbox), the jumphost connects back to Jenkins. 
+
+# Ansible #
+The jumphost has the default Alpine Ansible installed.
+
+## Jenkins ##
+When started from the [NetCICD-developer-toolbox](https://github.com/Devoteam/NetCICD-developer-toolbox), agent.jar is installed in the home directory of the <cisco> user.
+
+## Syslog ##
+The juymphost has rsyslog installed, so that all systems in the lab can log to the jumphost. This is done to quickly validate if created logs are sent and syntactically correct.
+
+## Advanced Netconf Exlorer ##
+The [Cisco ANX](https://github.com/cisco-ie/anx) used to be part of the VIRL version of NetCICD. It seems however that this toolkit is no longer maintained and as such it no longer builds due to a java version error. It is therefore excluded from this setup.
+
+## RADIUS ##
+RADIUS is no longer part of the lab. It can be reached on 172.16.11.8 (Keycloak server) in the [NetCICD-developer-toolbox](https://github.com/Devoteam/NetCICD-developer-toolbox).
+
+
