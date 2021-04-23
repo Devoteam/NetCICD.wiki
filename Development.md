@@ -28,13 +28,9 @@ In VIRL, this could be achieved using so-called private simulations using a priv
 
 ![private simulation network](https://raw.githubusercontent.com/wiki/Devoteam/NetCICD/virl-flat-private.png)
 
-In CML-PE, you need to build such an environment yourself. In VMware Workstation, you add a second interface using a host-only network (vmnet1 in my case), just as was present in VIRL.
-
-![second interface](https://raw.githubusercontent.com/wiki/Devoteam/NetCICD/vmwaresettings.png)
-
-There it was called FLAT and in NetCICD with CML-PE, that network is repurposed. The IP range remains 172.16.1.0/24. In general, VMware assigns the host 172.16.1.1, which is the gateway for the Jenkins agent.
+In CML-PE, you need to build such an environment yourself. 
 
 ## Mechanics ##
 NetCICD uses a [Jenkinsfile](https://github.com/Devoteam/NetCICD/wiki/Jenkinsfile) and [Ansible playbooks](https://github.com/Devoteam/NetCICD/wiki/Playbooks) with roles to deploy configurations to networking equipment. The definition and setup of the Jenkinsfile, those Ansible playbooks and the integration of the PyATS/ROBOT [testing](https://github.com/Devoteam/NetCICD/wiki/Testing) framework in the Ansible playbooks validates pages in itself. 
 
-In addition, minimal topologies are created for each test stage. These topologies are saved in the cml-pe directory of the git repository. The virl directory contains the topologies for version 1.5 of VIRL/CML.
+In addition, minimal topologies are created for each test stage. These topologies are saved in the cml-pe directory of the git repository. 
