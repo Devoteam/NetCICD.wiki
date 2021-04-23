@@ -23,9 +23,7 @@ When started from the [NetCICD-developer-toolbox](https://github.com/Devoteam/Ne
 The juymphost has rsyslog installed, so that all systems in the lab can log to the jumphost. This is done to quickly validate if created logs are sent and syntactically correct.
 
 ## Advanced Netconf Exlorer ##
-The [Cisco ANX](https://github.com/cisco-ie/anx) used to be part of the VIRL version of NetCICD. It seems however that this toolkit is no longer maintained and as such it no longer builds due to a java version error. It is therefore excluded from this setup.
+The [Cisco ANX](https://github.com/cisco-ie/anx) used to be part of the VIRL version of NetCICD. It seems however that this toolkit is no longer maintained and as such it no longer builds due to a java version error. As a result ANX is run as a Docker Container inside the jumphost. It can be enabled with **docker pull netarch/netcicd:anx**. The Jumphost is configured to pull this from Nexus. ANX can be reached on localhost:8080 in the VNC on the jumphost inside CML.
 
-## RADIUS ##
-RADIUS is no longer part of the lab. The RADIUS server is built into the Keycloak server in the [NetCICD-developer-toolbox](https://github.com/Devoteam/NetCICD-developer-toolbox).
 
 
