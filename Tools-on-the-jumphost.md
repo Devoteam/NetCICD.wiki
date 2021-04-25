@@ -35,5 +35,10 @@ As a result ANX is run as a Docker Container inside the jumphost. In order to pu
 
 ANX can be reached on localhost:9269 in the VNC on the jumphost inside CML.
 
+Be aware that you need to configure the nodes in the lab for Netconf in order to use the tool. The prepare portion of the NetCICD toolbox will do this. You can prepare the nodes by excuting:
+
+```ansible-playbook -i vars/stage-<stage name> prepare.yml```
+
+
 
 
