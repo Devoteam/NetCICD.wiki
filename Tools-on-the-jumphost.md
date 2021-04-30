@@ -31,7 +31,7 @@ As a result ANX is run as a Docker Container inside the jumphost. In order to pu
 
 ```docker pull nexus:8181/netarch/netcicd:anx``` pulls the repo.
 
-```docker run --name netconf-exlorer -d -p 9269:8080 netconf-explorer```
+```docker run --name anx -d -p 9269:8080 netarch/netcicd:anx```
 
 ANX can be reached on localhost:9269 in the VNC on the jumphost inside CML.
 
