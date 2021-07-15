@@ -11,13 +11,13 @@ On the jumphost, the required tooling is (or can be) installed to deploy and tes
 * python3
 * rsyslog
 
-In order to manage the lab, you can login to the jumphost and do your thing. When started from the [NetCICD-developer-toolbox](https://github.com/Devoteam/NetCICD-developer-toolbox), the jumphost connects back to Jenkins. 
+In order to manage the lab, you can login to the jumphost and do your thing. When started from the [CICD Toolbox](https://github.com/Devoteam/CICD-toolbox), the jumphost connects back to Jenkins. 
 
 ## Ansible ##
 The jumphost has the default Alpine Ansible installed.
 
 ## Jenkins ##
-When started from the [NetCICD-developer-toolbox](https://github.com/Devoteam/NetCICD-developer-toolbox), agent.jar is installed in the home directory of the <cisco> user.
+When started from the [CICD Toolbox](https://github.com/Devoteam/CICD-toolbox), agent.jar is installed in the home directory of the <ubuntu> user.
 
 ## Syslog ##
 The juymphost has rsyslog installed, so that all systems in the lab can log to the jumphost. This is done to quickly validate if created logs are sent and syntactically correct.
@@ -25,7 +25,7 @@ The juymphost has rsyslog installed, so that all systems in the lab can log to t
 ## Advanced Netconf Exlorer ##
 The [Cisco ANX](https://github.com/cisco-ie/anx) used to be part of the VIRL version of NetCICD. It seems however that this toolkit is no longer maintained and as such it no longer builds due to a java version error. 
 
-As a result ANX is run as a Docker Container inside the jumphost. In order to pull the container, use the Nexus repository from the [NetCICD-developer-toolbox](https://github.com/Devoteam/NetCICD-developer-toolbox) as a curated repo. It is installed by default if you run the toolbox. To use Nexus:
+As a result ANX is run as a Docker Container inside the jumphost. In order to pull the container, use the Nexus repository from the [CICD Toolbox](https://github.com/Devoteam/CICD-toolbox) as a curated repo. It is installed by default if you run the toolbox. To use Nexus:
 
 ```docker login nexus:8181``` using your preferred cerdentials (netcicd/netcicd will do if you do not care fore security)
 
